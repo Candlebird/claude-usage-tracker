@@ -67,11 +67,18 @@ select {
   overflow-wrap: anywhere;
 }
 
+/* The shared Candlebird bar is hidden in print, so nothing makes room for it there. */
+@media print {
+  :root {
+    --candlebird-bar: 0px !important;
+  }
+}
+
 /* ---- Shell: sidebar >= 768px, top bar + bottom tab bar below ---- */
 
 .shell {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--candlebird-bar, 0px));
+  min-height: calc(100dvh - var(--candlebird-bar, 0px));
 }
 
 .skip-link {
@@ -208,6 +215,8 @@ select {
   .shell {
     display: grid;
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    /* The sidebar's colour runs the whole column, also below the sidebar's own height. */
+    background: linear-gradient(to right, var(--surface) calc(var(--sidebar-w) - 1px), var(--border) 0 var(--sidebar-w), transparent 0);
   }
   .sidebar {
     position: sticky;
@@ -215,7 +224,7 @@ select {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    height: 100vh;
+    height: calc(100vh - var(--candlebird-bar, 0px));
     padding: 16px 12px;
     background: var(--surface);
     border-right: 1px solid var(--border);
@@ -297,8 +306,8 @@ select {
 /* ---- Connect screen ---- */
 
 .connect {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--candlebird-bar, 0px));
+  min-height: calc(100dvh - var(--candlebird-bar, 0px));
   display: grid;
   place-items: center;
   padding: var(--gutter);
