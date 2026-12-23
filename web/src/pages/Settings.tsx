@@ -11,6 +11,8 @@ import { StorageCard } from './settings/StorageCard';
 import { SyncCard } from './settings/SyncCard';
 import './settings/settings.css';
 
+const builtOn = new Date(__BUILT_AT__).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+
 /** Settings & Health: is the pipeline healthy, and how should it alert me. */
 export default function Settings() {
   const { now, tz } = useControls();
@@ -43,6 +45,10 @@ export default function Settings() {
           <AppearanceCard tz={tz} />
         </div>
       </div>
+
+      <p className="app-version">
+        Version {__APP_VERSION__}, updated {builtOn}
+      </p>
     </div>
   );
 }
